@@ -1,0 +1,1 @@
+screen_rect = screen.get_rect()
