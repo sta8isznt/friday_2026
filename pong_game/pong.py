@@ -2,11 +2,30 @@ import pygame as pg
 import sys
 
 def check_user():
+    global player_1_speed_y, player_2_speed_y
     """Check the input of the user"""
     for event in pg.event.get():
         if event.type == pg.QUIT:
             pg.quit()
             sys.exit()
+        elif event.type == pg.KEYDOWN:
+            if event.key == pg.K_w:
+                player_1_speed_y = -6
+            if event.key == pg.K_s:
+                player_1_speed_y = 6
+            if event.key == pg.K_UP:
+                player_2_speed_y = -6
+            if event.key == pg.K_DOWN:
+                player_2_speed_y = 6
+        elif event.type == pg.KEYUP:
+            if event.key == pg.K_w:
+                player_1_speed_y = 0
+            if event.key == pg.K_s:
+                player_1_speed_y = 0
+            if event.key == pg.K_UP:
+                player_2_speed_y = 0
+            if event.key == pg.K_DOWN:
+                player_2_speed_y = 0      
 
 def update_screen():
     """Renders objects to screen"""
@@ -14,6 +33,9 @@ def update_screen():
     pg.draw.line(screen, "green", screen_rect.midtop, screen_rect.midbottom)
 
     pg.draw.ellipse(screen, "green", ball)
+
+    pg.draw.rect(screen, "green", player_1)
+    pg.draw.rect(screen, "green", player_2)
     # Refresh the screen graphics
     pg.display.update()
 
@@ -31,6 +53,11 @@ def update_ball_position():
     if ball.top <= screen_rect.top or ball.bottom >= screen_rect.bottom:
         ball_direction_y *= -1
 
+def update_player_1_pos():
+    player_1.y += player_1_speed_y
+
+def update_player_2_pos():
+    player_2.y += player_2_speed_y
 
 # Initialize pygame graphics
 pg.init()
@@ -49,8 +76,19 @@ ball_speed_y = 6
 ball_direction_x = 1
 ball_direction_y = 1
 
+# Paddels
+player_1 = pg.Rect(0,0, 20, 100)
+player_1.midleft = screen_rect.midleft
+player_2 = pg.Rect(0,0, 20, 100)
+player_2.midright = screen_rect.midright
+
+player_1_speed_y = 0
+player_2_speed_y = 0
+
 while True:
     check_user()
     update_ball_position()
+    update_player_1_pos()
+    update_player_2_pos()
     update_screen()
     clock.tick(60)
